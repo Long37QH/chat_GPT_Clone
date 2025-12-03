@@ -1,6 +1,7 @@
 <script setup>
 import { 
-  Plus, MessageSquare, Settings, HelpCircle, Gem, History, Menu, Search
+  Plus, MessageSquare, Settings, Phone, Calendar, 
+  FileText, Activity, Menu, CreditCard, Stethoscope
 } from 'lucide-vue-next';
 
 defineProps({
@@ -12,88 +13,106 @@ const emit = defineEmits(['close', 'new-chat']);
 
 <template>
   <div>
+    <!-- Overlay Mobile -->
     <div 
       v-if="isOpen" 
-      class="fixed inset-0 bg-black/20 z-20 md:hidden transition-opacity backdrop-blur-[1px]"
+      class="fixed inset-0 bg-blue-900/20 z-20 md:hidden transition-opacity backdrop-blur-[2px]"
       @click="emit('close')"
     ></div>
 
     <aside 
       :class="[
-        'fixed inset-y-0 left-0 z-30 flex flex-col h-full bg-[#f9f9f9] text-gray-700 transition-all duration-300 ease-in-out border-r border-gray-200',
-        isOpen ? 'translate-x-0 w-[260px]' : '-translate-x-full w-[260px]',
+        'fixed inset-y-0 left-0 z-30 flex flex-col h-full bg-[#f0f9ff] text-slate-700 transition-all duration-300 ease-in-out border-r border-blue-100',
+        isOpen ? 'translate-x-0 w-[280px]' : '-translate-x-full w-[280px]',
         'md:relative md:translate-x-0',
-        isOpen ? 'md:w-[260px]' : 'md:w-0 md:overflow-hidden'
+        isOpen ? 'md:w-[280px]' : 'md:w-0 md:overflow-hidden'
       ]"
     >
       <!-- HEADER -->
-      <div class="px-3 pt-3 pb-2 min-w-[260px]">
-        <div class="flex items-center justify-between mb-4">
-          <button 
-            @click="emit('close')" 
-            class="p-2 -ml-2 text-gray-500 hover:bg-gray-200 rounded-md transition-colors"
-          >
+      <div class="px-4 pt-4 pb-2 min-w-[280px]">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-2 text-blue-700 font-bold text-lg">
+            <div class="bg-blue-600 p-1 rounded-md text-white">
+              <Activity :size="20" />
+            </div>
+            <span>BV Tâm Đức</span>
+          </div>
+          <button @click="emit('close')" class="md:hidden text-slate-400 hover:text-blue-600">
             <Menu :size="24" />
           </button>
         </div>
 
         <button 
           @click="emit('new-chat')"
-          class="flex items-center justify-between w-full bg-white hover:bg-gray-50 text-gray-700 px-3 py-2.5 rounded-lg transition-all duration-200 border border-gray-200 shadow-sm group"
+          class="flex items-center justify-center gap-2 w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-xl transition-all shadow-md shadow-blue-200 font-medium"
         >
-          <div class="flex items-center gap-3">
-            <Plus :size="16" class="text-gray-500" />
-            <span class="text-sm font-medium">Đoạn chat mới</span>
-          </div>
-          <span class="bg-gray-100 p-1 rounded-md"><MessageSquare :size="14" class="text-gray-400"/></span>
+          <Plus :size="18" />
+          <span>Tư vấn mới</span>
         </button>
       </div>
 
       <!-- CONTENT -->
-      <div class="flex-1 overflow-y-auto px-3 py-2 custom-scrollbar min-w-[260px]">
+      <div class="flex-1 overflow-y-auto px-3 py-2 custom-scrollbar min-w-[280px]">
+        
+        <!-- Quick Actions -->
         <div class="mb-6">
-          <h3 class="px-3 text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">Khám phá</h3>
-          <button class="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-600 hover:bg-gray-200 rounded-lg transition-colors text-left">
-            <Gem :size="18" class="text-black" />
-            <span>Gem Manager</span>
+          <h3 class="px-3 text-xs font-bold text-blue-400 mb-2 uppercase tracking-wider">Tiện ích nhanh</h3>
+          <button class="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-slate-600 hover:bg-white hover:text-blue-600 hover:shadow-sm rounded-lg transition-all text-left">
+            <Calendar :size="18" class="text-blue-500" />
+            <span>Đặt lịch khám</span>
+          </button>
+          <button class="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-slate-600 hover:bg-white hover:text-blue-600 hover:shadow-sm rounded-lg transition-all text-left">
+            <CreditCard :size="18" class="text-green-500" />
+            <span>Bảng giá dịch vụ</span>
+          </button>
+           <button class="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-slate-600 hover:bg-white hover:text-blue-600 hover:shadow-sm rounded-lg transition-all text-left">
+            <FileText :size="18" class="text-orange-500" />
+            <span>Tra cứu BHYT</span>
           </button>
         </div>
 
+        <!-- History -->
         <div>
-          <h3 class="px-3 text-xs font-semibold text-gray-400 mb-2 uppercase tracking-wider">Gần đây</h3>
-          <!-- Active Item -->
-          <button class="flex items-center gap-3 w-full px-3 py-2 text-sm bg-gray-200 text-gray-900 font-medium rounded-lg mb-1 text-left">
-            <MessageSquare :size="16" />
-            <span class="truncate">Dự án Nuxt 3 Light Mode...</span>
+          <h3 class="px-3 text-xs font-bold text-blue-400 mb-2 uppercase tracking-wider">Lịch sử tư vấn</h3>
+          
+          <button class="flex items-center gap-3 w-full px-3 py-2.5 text-sm bg-white text-blue-700 font-medium rounded-lg mb-2 shadow-sm border border-blue-100 text-left">
+            <Stethoscope :size="16" />
+            <span class="truncate">Tư vấn triệu chứng sốt xuất huyết</span>
           </button>
 
-          <!-- Inactive Items -->
-          <button v-for="i in 5" :key="i" class="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-600 hover:bg-gray-200 rounded-lg transition-colors text-left">
-            <History :size="16" class="shrink-0 text-gray-400" />
-            <span class="truncate">Lịch sử chat số {{ i }}...</span>
+          <button class="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-slate-500 hover:bg-white hover:text-blue-600 rounded-lg transition-all text-left group">
+            <MessageSquare :size="16" class="shrink-0 group-hover:text-blue-400" />
+            <span class="truncate">Giờ làm việc khoa Nhi...</span>
+          </button>
+          
+          <button class="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-slate-500 hover:bg-white hover:text-blue-600 rounded-lg transition-all text-left group">
+             <MessageSquare :size="16" class="shrink-0 group-hover:text-blue-400" />
+            <span class="truncate">Thủ tục nhập viện...</span>
           </button>
         </div>
       </div>
 
       <!-- FOOTER -->
-      <div class="p-3 border-t border-gray-200 min-w-[260px] bg-[#f9f9f9]">
-        <button class="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-600 hover:bg-gray-200 rounded-lg transition-colors">
-          <Settings :size="18" />
-          <span>Cài đặt</span>
-        </button>
-        
-        <div class="mt-2 pt-2 border-t border-gray-200 flex items-center gap-2 px-2">
-           <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs">US</div>
-           <div class="text-xs font-medium text-gray-700">User Account</div>
+      <div class="p-4 border-t border-blue-100 min-w-[280px] bg-[#f0f9ff]">
+        <div class="bg-red-50 border border-red-100 rounded-lg p-3 flex items-start gap-3 mb-3">
+            <Phone :size="18" class="text-red-500 mt-0.5 shrink-0" />
+            <div>
+                <p class="text-xs font-bold text-red-600">Cấp cứu: 115</p>
+                <p class="text-[10px] text-red-400">Hotline: 1900 1234</p>
+            </div>
         </div>
+        
+        <button class="flex items-center gap-3 w-full px-2 py-2 text-sm text-slate-600 hover:text-blue-600 transition-colors">
+          <Settings :size="18" />
+          <span>Cài đặt tài khoản</span>
+        </button>
       </div>
     </aside>
   </div>
 </template>
 
 <style scoped>
-/* Scrollbar sáng */
 .custom-scrollbar::-webkit-scrollbar { width: 5px; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 </style>
